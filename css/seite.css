@@ -1,0 +1,95 @@
+/* Einfache Seite für den Internet-Browser des Fernsehers. 1rem setzt seite.js nach der Bildschirmgröße, 16 Pixel bei 1280 x 720.
+   Nur alte, überall bekannte CSS-Regeln: kein Grid, keine Variablen, kein gap. */
+body { background: #0F1830; }
+button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; font-size: 1rem; text-align: left; cursor: pointer; outline: none; }
+#seite { position: absolute; display: none; left: 0; top: 0; width: 100%; height: 100%; }
+
+/* Mit dem Mauszeiger leuchtet nur, worauf er zeigt. Die Stelle der Pfeiltasten bleibt dann unauffällig. */
+.maus #ziffern button:focus, .maus .kachel:focus { background: #1A2646; color: inherit; }
+.maus #bereiche button:focus { background: none; color: #A6B2CE; } .maus #gruppen button:focus { background: none; color: inherit; }
+.maus #bereiche button.gewaehlt:focus, .maus #gruppen button.gewaehlt:focus { background: #1A2646; color: #EEF2FB; }
+
+/* Die Tür: Code eingeben */
+#tuer { position: absolute; display: none; left: 0; top: 0; width: 100%; height: 100%; text-align: center; overflow: auto; }
+#tuer img { display: block; width: 5rem; height: 5rem; margin: 3rem auto .6rem; }
+#tuer h1 { margin: 0; font-size: 2rem; line-height: 2.6rem; }
+#tuertext { margin: .5rem 0 1rem; font-size: 1.4rem; line-height: 2rem; color: #A6B2CE; }
+#tuertext.fehler { color: #FFB43A; }
+#stellen, #ziffern { display: none; }
+#stellen span { display: inline-block; margin: 0 .6rem .4rem; white-space: nowrap; }
+#stellen i { display: inline-block; width: 2rem; margin: 0 .15rem; padding: .3rem 0; border-bottom: .2rem solid #4A5C8F; font-style: normal; font-weight: bold; font-size: 1.8rem; line-height: 2.4rem; }
+#stellen i.voll { border-color: #FFB43A; }
+#ziffern { width: 22.5rem; margin: 1.6rem auto 2rem; overflow: hidden; }
+#ziffern button { float: left; width: 6.9rem; height: 4rem; margin: .3rem; border-radius: .6rem; background: #1A2646; font-size: 1.7rem; font-weight: bold; text-align: center; }
+#ziffern button:focus, .maus #ziffern button:hover { background: #FFB43A; color: #0F1830; }
+#ziffern button.leer { visibility: hidden; }
+
+#kopf { position: absolute; left: 0; top: 0; width: 100%; height: 4.5rem; }
+#kopf img { position: absolute; left: 2rem; top: 1.1rem; width: 2.4rem; height: 2.4rem; }
+#kopf b { position: absolute; left: 5.2rem; top: 1.25rem; font-size: 1.5rem; line-height: 2rem; }
+#uhr { position: absolute; right: 2.5rem; top: 1.25rem; font-size: 1.5rem; line-height: 2rem; color: #A6B2CE; }
+
+#bereiche { position: absolute; left: 19.5rem; right: 8rem; top: .8rem; height: 3rem; white-space: nowrap; overflow: hidden; }
+#bereiche button { display: inline-block; height: 2.9rem; margin-right: .5rem; padding: 0 1.3rem; border-radius: .5rem; font-size: 1.25rem; line-height: 2.9rem; color: #A6B2CE; }
+#bereiche button.gewaehlt { background: #1A2646; color: #EEF2FB; font-weight: bold; }
+#bereiche button:focus, .maus #bereiche button:hover { background: #FFB43A; color: #0F1830; }
+
+#gruppen { position: absolute; left: 0; top: 5.2rem; bottom: 0; width: 19rem; overflow-x: hidden; overflow-y: auto; }
+#gruppen button { display: block; position: relative; width: 16rem; margin: .15rem 0 .15rem 1.6rem; padding: .7rem 1rem; border-radius: .5rem; font-size: 1.15rem; line-height: 1.6rem; white-space: nowrap; overflow: hidden; box-sizing: border-box; }
+#gruppen button.gewaehlt { background: #1A2646; font-weight: bold; }
+#gruppen button:focus, .maus #gruppen button:hover { background: #FFB43A; color: #0F1830; }
+
+#titel { position: absolute; left: 20rem; top: 5.2rem; margin: 0; font-size: 1.6rem; line-height: 2.9rem; }
+#blaettern { position: absolute; display: none; right: 2.4rem; top: 5.2rem; }
+#blaettern button { float: left; width: 5rem; height: 2.7rem; margin-left: .6rem; border-radius: .5rem; background: #1A2646; font-size: 1.1rem; line-height: 2.7rem; text-align: center; }
+#blaettern button.aus { color: #3A4A78; } .maus #blaettern button:hover { background: #FFB43A; color: #0F1830; }
+#wand { position: absolute; left: 19rem; right: 0; top: 8.4rem; bottom: 0; overflow-x: hidden; overflow-y: auto; }
+#gruppen, #wand { scrollbar-width: thin; scrollbar-color: #4A5C8F #0F1830; }
+#gruppen::-webkit-scrollbar, #wand::-webkit-scrollbar { width: 10px; height: 0; }
+#gruppen::-webkit-scrollbar-thumb, #wand::-webkit-scrollbar-thumb { background: #4A5C8F; border-radius: 5px; }
+#kacheln { padding: 0 1rem 3rem .5rem; overflow: hidden; }
+.kachel { float: left; width: 10.6rem; height: 10.8rem; margin: .5rem; border-radius: .7rem; background: #1A2646; text-align: center; overflow: hidden; }
+.kachel span { display: block; height: 6.9rem; padding-top: .9rem; box-sizing: border-box; }
+.kachel img { width: 5.6rem; height: 5.6rem; border-radius: .7rem; }
+.kachel b { display: block; padding: 0 .5rem; font-size: 1rem; line-height: 1.25rem; height: 2.5rem; font-weight: bold; overflow: hidden; }
+.kachel:focus, .maus .kachel:hover { background: #FFB43A; color: #0F1830; }
+/* Ein Bereich mit nur einer Gruppe braucht links keine Liste */
+.eine #gruppen { display: none; } .eine #wand { left: 1.1rem; } .eine #titel { left: 2.1rem; }
+
+#spieler { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; background: #000; }
+/* Die Leiste: drei Felder über die ganze Breite. Ein Zeiger, der unten rechts stehen bleibt, trifft damit immer den nächsten Sender. */
+#leiste { position: absolute; display: none; left: 0; right: 0; bottom: 0; height: 5rem; background: #0F1830; }
+#leiste.an { display: block; }
+#leiste button { position: absolute; top: 0; width: 34%; height: 100%; padding: 0 3rem; box-sizing: border-box; text-align: center; white-space: nowrap; overflow: hidden; }
+#leiste #voriger { left: 0; } #leiste #zurueck { left: 34%; width: 32%; padding: 0 1rem; background: #1A2646; } #leiste #naechster { right: 0; }
+#leiste b, #leiste span { display: block; overflow: hidden; text-overflow: ellipsis; }
+#leiste b { font-size: 1.4rem; line-height: 1.9rem; } #leiste span { font-size: 1rem; line-height: 1.5rem; color: #A6B2CE; }
+#voriger:before, #naechster:after { content: ''; position: absolute; top: 50%; margin-top: -.65rem; border: .65rem solid transparent; }
+#voriger:before { left: 1.4rem; border-left-width: 0; border-right-color: #A6B2CE; } #naechster:after { right: 1.4rem; border-right-width: 0; border-left-color: #A6B2CE; }
+.maus #leiste.an button:hover { background: #FFB43A; color: #0F1830; } .maus #leiste.an button:hover span { color: #0F1830; }
+.maus #leiste.an #voriger:hover:before { border-right-color: #0F1830; } .maus #leiste.an #naechster:hover:after { border-left-color: #0F1830; }
+.mitleiste .tafel.klein { bottom: 7rem; }
+/* YouTube darf nicht verdeckt werden, darum rückt das Bild nach oben. Für Zeiger und Finger bleibt die Leiste dort als schmaler Streifen stehen. */
+.youtube .mitleiste { height: auto; bottom: 5rem; }
+.zeigt .youtube #flaeche { height: auto; bottom: 2rem; } .finger .youtube #flaeche { bottom: 3rem; } .zeigt .youtube #flaeche.mitleiste { bottom: 5rem; }
+.zeigt .youtube #leiste { display: block; } .zeigt .youtube #leiste:not(.an) { height: 2rem; } .finger .youtube #leiste:not(.an) { height: 3rem; }
+.zeigt .youtube #leiste:not(.an) button { background: #0F1830; } .zeigt .youtube #leiste:not(.an) b { font-size: 1rem; line-height: 1.5rem; font-weight: normal; color: #A6B2CE; }
+.zeigt .youtube #leiste:not(.an) span, .zeigt .youtube #leiste:not(.an) #zurueck b { display: none; } .zeigt .youtube #leiste:not(.an) #zurueck span { display: block; }
+.zeigt .youtube #leiste:not(.an) #voriger:before, .zeigt .youtube #leiste:not(.an) #naechster:after { margin-top: -.4rem; border-width: .4rem; }
+.zeigt .youtube #leiste:not(.an) #voriger:before { border-left-width: 0; } .zeigt .youtube #leiste:not(.an) #naechster:after { border-right-width: 0; }
+
+/* Handy im Hochformat: Bereiche und Gruppen als Zeilen oben, darunter die Kacheln */
+.schmal #bereiche, .schmal #gruppen { left: 0; right: 0; width: auto; bottom: auto; overflow-x: auto; overflow-y: hidden; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+.schmal #bereiche, .schmal #gruppen { scrollbar-width: none; } .schmal #bereiche::-webkit-scrollbar, .schmal #gruppen::-webkit-scrollbar { display: none; }
+.schmal #bereiche { top: 4.3rem; height: 3rem; padding-left: .5rem; } .schmal #gruppen { top: 7.5rem; height: 3.2rem; }
+.schmal #bereiche button { height: 2.8rem; margin-right: 0; padding: 0 .5rem; font-size: 1rem; line-height: 2.8rem; }
+.schmal #gruppen button { display: inline-block; width: auto; margin: .2rem 0 .2rem .5rem; padding: .5rem .8rem; background: #1A2646; }
+.schmal #gruppen button.gewaehlt { background: #EEF2FB; color: #0F1830; }
+.schmal #titel, .schmal .eine #titel { left: 1rem; top: 10.9rem; font-size: 1.4rem; line-height: 2.6rem; } .schmal .eine #titel { top: 7.5rem; }
+.schmal #wand, .schmal .eine #wand { left: 0; top: 13.5rem; -webkit-overflow-scrolling: touch; } .schmal .eine #wand { top: 10.1rem; }
+.schmal #kacheln { padding: 0 .25rem 3rem; }
+.schmal .kachel { width: 31.3%; margin: 1%; }
+.schmal #leiste button { padding: 0 .4rem 0 1.5rem; } .schmal #leiste #naechster { padding: 0 1.5rem 0 .4rem; } .schmal #leiste #zurueck { padding: 0 .3rem; }
+.schmal #leiste b { font-size: 1.1rem; } .schmal #leiste span { font-size: .85rem; } .schmal #voriger:before { left: .5rem; } .schmal #naechster:after { right: .5rem; }
+.schmal .tafel.klein { left: 1rem; right: 1rem; width: auto; margin-left: 0; }
+.schmal #tuer img { width: 4rem; height: 4rem; margin-top: 1.2rem; } .schmal #stellen span { margin: 0 .5rem .4rem; } .schmal #stellen i { width: 1.8rem; } .schmal #ziffern { margin-top: 1rem; }

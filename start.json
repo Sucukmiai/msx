@@ -1,0 +1,10 @@
+{
+ "name": "Bizim TV Panasonic",
+ "version": "1.1.0",
+ "parameter": "menu:request:interaction:start@https://sucukmiai.github.io/msx/msx.html",
+ "launcher": {
+  "icon": "live-tv",
+  "image": "https://sucukmiai.github.io/msx/bilder/bizim.png",
+  "color": "#0F1830"
+ }
+}
