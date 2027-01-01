@@ -1,0 +1,31 @@
+/* Bild und Tafel. Bewusst nur alte, überall bekannte CSS-Regeln: kein Grid, keine Variablen, kein gap. */
+html, body { margin: 0; padding: 0; height: 100%; background: #000; color: #EEF2FB; font-family: Arial, Helvetica, sans-serif; overflow: hidden; }
+#flaeche { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+#flaeche .bild { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#flaeche .bild.knapp { height: 99.8%; height: calc(100% - 2px); }
+#flaeche .rahmen, #flaeche .rahmen iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
+
+.tafel { position: absolute; display: none; text-align: center; }
+.tafel.an { display: block; }
+.tafel b { font-weight: bold; }
+.tafel.gross { left: 0; top: 0; width: 100%; height: 100%; background: #0F1830; }
+.tafel.gross img { position: absolute; left: 50%; top: 50%; width: 160px; height: 160px; margin: -170px 0 0 -80px; border-radius: 18px; }
+.tafel.gross b, .tafel.gross span { position: absolute; left: 10%; width: 80%; top: 50%; }
+.tafel.gross b { margin-top: 20px; font-size: 38px; line-height: 46px; }
+.tafel.gross span { margin-top: 82px; font-size: 24px; line-height: 34px; color: #A6B2CE; }
+.tafel.klein { left: 50%; bottom: 60px; width: 760px; margin-left: -380px; padding: 16px 0 18px; border-radius: 12px; background: #1A2646; }
+.tafel.klein img, .tafel.klein span { display: none; }
+.tafel.klein b { font-size: 24px; line-height: 32px; }
+
+/* Serie, Staffel und Folge: weiß, klein, dauerhaft oben links. Die Mitte liegt auf Höhe der Senderzeichen, die bei allen fünf Sendern rund 11 Prozent unter dem oberen Rand sitzen.
+   Die Arten art0 bis art8 erklärt tafel.js. */
+@font-face { font-family: 'Bizim Anime'; src: url('anime.woff2') format('woff2'); font-display: swap; }
+.folge { position: absolute; z-index: 5; display: none; left: 4%; top: 11%; margin-top: -1.9vw; max-width: 60%; padding: .3vw .9vw .4vw; color: #FFF; font-family: 'Bizim Anime', Impact, 'Arial Black', Arial, sans-serif; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.art0 { background: #0B1024; } .art6 { background: rgba(11,16,36,.45); }
+.art0, .art2, .art3, .art4, .art5, .art6 { -webkit-transform: translateZ(0); transform: translateZ(0); } .art4, .art5 { padding: 0; }
+#flaeche .bild.durch { opacity: .999; } #flaeche .bild.gedreht { -webkit-transform: rotate(.02deg); transform: rotate(.02deg); }
+.tafel { z-index: 6; }
+.folge.da { display: block; }
+.linie { position: absolute; z-index: 5; display: none; left: 0; right: 0; bottom: 0; height: 4px; background: #000; -webkit-transform: translateZ(0); transform: translateZ(0); }
+.folge b, .folge span { display: block; font-weight: normal; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.folge b { font-size: 1.3vw; line-height: 1.75vw; } .folge span { font-size: .95vw; line-height: 1.4vw; }

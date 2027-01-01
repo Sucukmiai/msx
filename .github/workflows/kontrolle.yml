@@ -1,0 +1,49 @@
+name: Folgenkontrolle
+on:
+  schedule:
+    # Zwei Termine je Stunde, weil GitHub einzelne auslässt. Der zweite tut nichts, wenn der erste geklappt hat.
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: folgenkontrolle
+jobs:
+  kontrolle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Letzten Stand holen
+        id: takt
+        env:
+          ANLASS: ${{ github.event_name }}
+        run: |
+          weiter=ja
+          mkdir stand
+          # Nur wenn es den Zweig wirklich nicht gibt, beginnt ein neuer Stand. Ist GitHub gestört, bricht der Lauf ab und der alte Stand bleibt.
+          da=$(git ls-remote --heads origin folgen)
+          if [ -n "$da" ]; then git fetch --depth 1 origin folgen && git show FETCH_HEAD:stand.bin > stand/stand.bin
+            if [ "$ANLASS" = schedule ] && [ $(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) )) -lt 2700 ]; then weiter=nein; fi
+          fi
+          echo "weiter=$weiter" >> "$GITHUB_OUTPUT"; echo "Kontrolle noetig: $weiter"
+      - name: Kontrollieren
+        if: steps.takt.outputs.weiter == 'ja'
+        env:
+          KATALOG_SCHLUESSEL: ${{ secrets.KATALOG_SCHLUESSEL }}
+        run: node pruefer/kontrolle.mjs stand
+      - name: Ergebnis ablegen
+        if: steps.takt.outputs.weiter == 'ja'
+        run: |
+          mkdir ablage && cp stand/stand.bin stand/folgen.bin stand/stand.txt ablage/ && cd ablage
+          git init -q -b folgen && git add . 
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Folgenkontrolle"
+          git -c http.extraheader="AUTHORIZATION: basic $(echo -n "x-access-token:${{ github.token }}" | base64 -w0)" push -q -f https://github.com/${{ github.repository }}.git folgen
+      # GitHub schaltet Zeitpläne nach 60 Tagen ohne Änderung ab. Das hier hält ihn an.
+      - name: Zeitplan anlassen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT repos/${{ github.repository }}/actions/workflows/kontrolle.yml/enable
+      - name: Melden
+        run: test ! -e stand/alarm
